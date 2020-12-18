@@ -1,10 +1,12 @@
 # ボールについて
 
+* ボールにRigidbodyを追加する
+* ボールの物理特性マテリアルを追加する
+
 ## ボールにRigidbodyを追加する
 
-ボールに物理特性を与えて動かすのでBallにRigidbodyのコンポーネントを追加する
-
-Rigidbodyを追加したら下記の設定をする
+ボールに物理特性を与えて動かすのでBallにRigidbodyのコンポーネントを追加する　　
+Rigidbodyを追加したら下記の設定をする　　
 
 * Dragを0にする
 * Angular Dragを0にする
@@ -14,7 +16,7 @@ Rigidbodyを追加したら下記の設定をする
     * 回転は不要なのでConstraints > Freese Position の x, y, z にチェックをつける
 
 
-## Ballの物理特性マテリアルを追加する
+## ボールの物理特性マテリアルを追加する
 
 ボールが壁にあたった際に跳ね返るようにするためPhysic Materialを作る。
 Assets > Create>Physic Material から追加。追加したら、下記のように設定。
@@ -25,6 +27,25 @@ Assets > Create>Physic Material から追加。追加したら、下記のよう
     * 衝突した2つの物体の摩擦を、衝突したゲームオブジェクト2つのうち小さい方とする
 * Bounce Combine を Maximum にする
     * 衝突した2つの物体の跳ね返り係数を、衝突したゲームオブジェクト2つのうち大きい方とする
+
+## 初回のボールの打ち出し
+
+下のようにScriptで初回だけAddForceを実行して指定したベクトルへボールを打ち出す
+
+```
+	Rigidbody rb;
+
+	void Start()
+	{
+		rb = GetComponent<Rigidbody>();
+		rb.AddForce((Vector3.forward + Vector3.right) * speed, ForceMode.VelocityChange);
+	}
+```
+AddForceに与えているパラメータについて  
+
+* Vector3.forward（上 Vector3(0, 0, 1) と同じ意味）
+* Vector3.right （右 Vector3(1, 0, 0) と同じ意味）
+* ForceMode.VelocityChange（質量を無視して瞬間的に力を加える）
 
 
 
