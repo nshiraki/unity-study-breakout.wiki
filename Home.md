@@ -77,9 +77,9 @@ AddForceに与えているパラメータについて
 * isKinematicをtrueにする
 
 再開時  
+* isKinematic を falseにする
 * 保存しておいた velocity の値を設定
 * 保存しておいた angularVelocity の値を設定
-* isKinematic を falseにする
 
 実装例
 
