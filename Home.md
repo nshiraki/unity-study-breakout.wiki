@@ -67,6 +67,46 @@ AddForceに与えているパラメータについて
 	}
 ```
 
+## ボールの移動の一時停止、再開
+
+ゲームの状態に応じてボールの移動を一時停止、再開したい場合はRigitBodyに対して以下の処理を行う
+
+一時停止時  
+* velocityを保存しておく
+* angularVelocityを保存しておく
+* isKinematicをtrueにする
+
+再開時  
+* 保存しておいた velocity の値を設定
+* 保存しておいた angularVelocity の値を設定
+* isKinematic を falseにする
+
+実装例
+
+```
+	private void Update()
+	{
+		if (ポーズ状態の場合)
+		{
+			if (!rb.isKinematic)
+			{
+				preVelocity = rb.velocity;
+				preAngularVelocity = rb.angularVelocity;
+				rb.isKinematic = true;
+			}
+		}
+		else
+		{
+			if (rb.isKinematic)
+			{
+				rb.isKinematic = false;
+				rb.velocity = preVelocity;
+				rb.angularVelocity = preAngularVelocity;
+			}
+		}
+	}
+
+```
 
 
 
