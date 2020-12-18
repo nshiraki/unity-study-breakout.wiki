@@ -1,8 +1,5 @@
 # ボールについて
 
-* ボールにRigidbodyを追加する
-* ボールの物理特性マテリアルを追加する
-
 ## ボールにRigidbodyを追加する
 
 ボールに物理特性を与えて動かすのでBallにRigidbodyのコンポーネントを追加する　　
@@ -46,6 +43,29 @@ AddForceに与えているパラメータについて
 * Vector3.forward（上 Vector3(0, 0, 1) と同じ意味）
 * Vector3.right （右 Vector3(1, 0, 0) と同じ意味）
 * ForceMode.VelocityChange（質量を無視して瞬間的に力を加える）
+
+## 衝突時にボールが水平・垂直方向にしか跳ね返らなくなってしまう対策をする
+
+衝突時に x, z 方向が0になると水平・垂直方向にしか跳ね返らなくなってしまうので0の場合は下記のコードのように補正する
+
+```
+	private void OnCollisionEnter(Collision collision)
+	{
+		// ボールが水平方向にしか跳ね返らなくなってしまう対策
+		float limit = 5f;
+		if (Mathf.Abs(rb.velocity.z) < limit)
+		{
+			float vec = rb.velocity.z > 0 ? 5 : -5;
+			rb.velocity += new Vector3(0f, 0f, vec);
+		}
+		// ボールが垂直方向にしか跳ね返らなくなってしまう対策
+		if (Mathf.Abs(rb.velocity.x) < limit)
+		{
+			float vec = rb.velocity.x > 0 ? 5 : -5;
+			rb.velocity += new Vector3(vec, 0f, 0f);
+		}
+	}
+```
 
 
 
