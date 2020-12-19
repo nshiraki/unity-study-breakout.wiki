@@ -27,7 +27,7 @@ Assets > Create>Physic Material から追加。追加したら、下記のよう
 
 ## 初回のボールの打ち出し
 
-下のようにScriptで初回だけAddForceを実行して指定したベクトルへボールを打ち出す
+下のようにScriptで初回だけAddForceを実行してボールを打ち出す
 
 ```
 	Rigidbody rb;
@@ -38,7 +38,7 @@ Assets > Create>Physic Material から追加。追加したら、下記のよう
 		rb.AddForce((Vector3.forward + Vector3.right) * speed, ForceMode.VelocityChange);
 	}
 ```
-AddForceに与えているパラメータについて  
+AddForceで設定しているパラメータについて  
 
 * Vector3.forward（上 Vector3(0, 0, 1) と同じ意味）
 * Vector3.right （右 Vector3(1, 0, 0) と同じ意味）
