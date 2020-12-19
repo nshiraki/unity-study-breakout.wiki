@@ -2,9 +2,9 @@
 
 ## ボールにRigidbodyを追加する
 
-ボールに物理特性を与えて動かすのでBallにRigidbodyのコンポーネントを追加する　　
-Rigidbodyを追加したら下記の設定をする　　
+ボールに物理特性を与えて動かすのでBallにRigidbodyのコンポーネントを追加する  
 
+Rigidbodyを追加したら下記の設定を行う　　
 * Dragを0にする
 * Angular Dragを0にする
 * Use Gravityのチェックを外す
@@ -38,11 +38,13 @@ Assets > Create>Physic Material から追加。追加したら、下記のよう
 		rb.AddForce((Vector3.forward + Vector3.right) * speed, ForceMode.VelocityChange);
 	}
 ```
-AddForceで設定しているパラメータについて  
 
-* Vector3.forward（上 Vector3(0, 0, 1) と同じ意味）
-* Vector3.right （右 Vector3(1, 0, 0) と同じ意味）
-* ForceMode.VelocityChange（質量を無視して瞬間的に力を加える）
+AddForceで設定しているパラメータについて  
+| パラメータ| 説明 |
+|---- | ---- |
+| Vector3.forward| 上 （Vector3(0, 0, 1) と同じ意味） |
+| Vector3.right| 右 （Vector3(1, 0, 0) と同じ意味） |
+| ForceMode.VelocityChange | 質量を無視して瞬間的に力を加える |
 
 ## 衝突時にボールが水平・垂直方向にしか跳ね返らなくなってしまう対策をする
 
